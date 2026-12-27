@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article class="column text">
+  <a class="more" href="{{ '/' | relative_url }}">← 返回首页</a>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y 年 %m 月 %d 日' }}</time>{% if page.category %}<span>{{ page.category | escape }}</span>{% endif %}</div>
+  {{ content }}
+</article>

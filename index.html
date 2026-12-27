@@ -1,0 +1,22 @@
+---
+layout: default
+section: home
+---
+<section class="landscape">
+  <div class="intro">
+    <div class="small">PBF &nbsp; / &nbsp; FIELD NOTES</div>
+    <h1>{{ site.title }}</h1>
+    <p>{{ site.description }}</p>
+  </div>
+</section>
+<section class="column">
+  <div class="sectionhead"><h2>最新文章</h2><a class="more" href="{{ '/archive/' | relative_url }}">全部归档 &nbsp;↗</a></div>
+  {% for post in site.posts limit: 5 %}
+  <a class="entry" href="{{ post.url | relative_url }}">
+    <div class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>{% if post.category %}<span>{{ post.category | escape }}</span>{% endif %}</div>
+    <h3>{{ post.title | escape }}</h3>
+    <p>{{ post.description | default: post.excerpt | strip_html | truncate: 95 | escape }}</p>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  {% endfor %}
+</section>
