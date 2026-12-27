@@ -3,7 +3,7 @@ author: pbf
 description: 记录编程实践、论文阅读和生活随笔。
 lang: zh-CN
 timezone: Asia/Shanghai
-baseurl: "/pbf"
+baseurl: ""
 permalink: /posts/:title/
 markdown: kramdown
 exclude: [README.md, LICENSE]

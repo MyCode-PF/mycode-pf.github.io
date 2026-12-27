@@ -1,7 +1,7 @@
 # Pages CMS edits the source branch used by GitHub Pages.
 media:
   input: assets/uploads
-  output: /pbf/assets/uploads
+  output: /assets/uploads
   extensions: [jpg, jpeg, png, gif, webp, avif]
   rename: true
 
