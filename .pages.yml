@@ -1,0 +1,61 @@
+# Pages CMS edits the source branch used by GitHub Pages.
+media:
+  input: assets/uploads
+  output: /pbf/assets/uploads
+  extensions: [jpg, jpeg, png, gif, webp, avif]
+  rename: true
+
+content:
+  - name: posts
+    label: 博客文章
+    type: collection
+    path: _posts
+    subfolders: false
+    filename: '{year}-{month}-{day}-{primary}.md'
+    fields:
+      - name: title
+        label: 文章标题
+        type: string
+        required: true
+      - name: category
+        label: 分类
+        type: string
+      - name: description
+        label: 文章摘要
+        type: text
+        description: 用一两句话介绍文章，显示在首页并用于归档搜索。
+      - name: published
+        label: 在博客上公开显示
+        type: boolean
+        default: true
+        description: 关闭后文章仍会保存在公开仓库，请勿写入私人内容。
+      - name: body
+        label: 正文
+        type: rich-text
+        options:
+          format: markdown
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
+  - name: about
+    label: 关于页面
+    type: file
+    path: about.md
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: heading
+        label: 页面标题
+        type: string
+        required: true
+      - name: body
+        label: 个人介绍
+        type: rich-text
+        options:
+          format: markdown
+
+# Keep Jekyll's layout, section, permalink and other non-editable keys on save.
+settings:
+  content:
+    merge: true

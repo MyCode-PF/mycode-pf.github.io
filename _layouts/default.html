@@ -27,7 +27,7 @@
     </svg></button>
   </header>
   <main class="wrap">{{ content }}</main>
-  <footer class="wrap"><span>© {{ site.time | date: '%Y' }} {{ site.author | escape }}</span><a href="{{ '/' | relative_url }}">{{ site.title }}</a></footer>
+  <footer class="wrap"><span>© {{ site.time | date: '%Y' }} {{ site.author | escape }}</span><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a><a class="manage" href="{{ '/admin/' | relative_url }}" aria-label="管理博客">管理</a></footer>
   <script>
     document.getElementById('theme').onclick = function(){
       const d = document.documentElement.dataset;

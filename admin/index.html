@@ -1,0 +1,18 @@
+---
+layout: default
+title: 博客管理
+permalink: /admin/
+---
+<section class="column text manage-page">
+  <a class="more" href="{{ '/' | relative_url }}">← 返回首页</a>
+  <h1>博客管理</h1>
+  <p>使用有仓库写入权限的 GitHub 账号登录 Pages CMS，选择 <strong>pbf</strong> 仓库的 <code>main</code> 分支。</p>
+  <a class="cms-button" href="https://app.pagescms.org/" rel="noreferrer">进入 Pages CMS <span aria-hidden="true">↗</span></a>
+  <h2>写作与发布</h2>
+  <ol>
+    <li>在「博客文章」里新建文章，或打开已有文章修改。可以在正文中插入图片。</li>
+    <li>检查标题、分类和摘要，确认「在博客上公开显示」已开启，再保存。</li>
+    <li>等 GitHub Pages 完成部署，回到<a class="more" href="{{ '/archive/' | relative_url }}">文章归档</a>查看结果。</li>
+  </ol>
+  <aside>未保存的内容只留在当前浏览器。保存后，文章和图片都会进入公开仓库，即使关闭文章显示也无法保密。</aside>
+</section>
