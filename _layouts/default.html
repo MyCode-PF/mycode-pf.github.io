@@ -38,5 +38,9 @@
       try {localStorage.setItem('pbf-blog-theme',d.theme)} catch {}
     };
   </script>
+  {% unless page.url == '/admin/' %}
+  <!-- Cloudflare Web Analytics: public site beacon, not an API credential. -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8dcb3412771247359a059f6a3b61a423"}'></script>
+  {% endunless %}
 </body>
 </html>
