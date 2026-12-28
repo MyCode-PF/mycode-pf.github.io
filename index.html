@@ -2,18 +2,31 @@
 layout: default
 section: home
 ---
-<section class="landscape">
+<section class="landscape{% if site.hero_image and site.hero_image != '' %} custom-hero{% endif %}">
+  {% if site.hero_image and site.hero_image != '' %}<img class="hero-photo" src="{{ site.hero_image | relative_url | escape }}" alt="" aria-hidden="true">{% endif %}
   <div class="intro">
-    <div class="small">PBF &nbsp; / &nbsp; FIELD NOTES</div>
-    <h1>{{ site.title }}</h1>
-    <p>{{ site.description }}</p>
+    <div class="small">{{ site.hero_label | default: 'PBF / FIELD NOTES' | escape }}</div>
+    <h1>{{ site.title | escape }}</h1>
+    <p>{{ site.description | escape }}</p>
   </div>
 </section>
-<section class="column">
+<section class="column category-section">
+  <div class="sectionhead"><h2>文章分类</h2><a class="more" href="{{ '/archive/' | relative_url }}">全部文章 &nbsp;↗</a></div>
+  <div class="category-grid">
+  {% for category in site.data.categories %}
+    {% assign matching = site.posts | where: 'category', category.id %}
+    <a class="category-card" href="{{ '/archive/' | relative_url }}?category={{ category.id | url_encode | escape }}">
+      <strong>{{ category.name | escape }}</strong><span>{{ matching.size }} 篇</span>
+      {% if category.description and category.description != '' %}<p>{{ category.description | escape }}</p>{% endif %}
+    </a>
+  {% endfor %}
+  </div>
+</section>
+<section class="column latest-section">
   <div class="sectionhead"><h2>最新文章</h2><a class="more" href="{{ '/archive/' | relative_url }}">全部归档 &nbsp;↗</a></div>
   {% for post in site.posts limit: 5 %}
   <a class="entry" href="{{ post.url | relative_url }}">
-    <div class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>{% if post.category %}<span>{{ post.category | escape }}</span>{% endif %}</div>
+    <div class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>{% if post.category %}<span>{% include category-label.html id=post.category %}</span>{% endif %}</div>
     <h3>{{ post.title | escape }}</h3>
     <p>{{ post.description | default: post.excerpt | strip_html | truncate: 95 | escape }}</p>
     <span class="arrow" aria-hidden="true">→</span>

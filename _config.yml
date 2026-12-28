@@ -1,6 +1,16 @@
 title: 山间手记
 author: pbf
 description: 记录编程实践、论文阅读和生活随笔。
+brand: pbf
+hero_label: "PBF / FIELD NOTES"
+default_theme: light
+logo_image: ""
+hero_image: ""
+page_background_image: ""
+light_background: "#fafaf7"
+light_accent: "#16695c"
+dark_background: "#122020"
+dark_accent: "#8edbc4"
 lang: zh-CN
 timezone: Asia/Shanghai
 baseurl: ""

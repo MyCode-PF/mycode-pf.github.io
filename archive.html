@@ -6,23 +6,59 @@ permalink: /archive/
 ---
 <section class="column text">
 <h1>文章归档</h1>
-<input id="search" type="search" placeholder="搜索标题、分类或摘要" aria-label="搜索标题、分类或摘要">
+<div class="archive-filters">
+  <input id="search" type="search" placeholder="搜索标题、分类或摘要" aria-label="搜索标题、分类或摘要">
+  <label for="category-filter" class="sr-only">按分类筛选</label>
+  <select id="category-filter" aria-label="按分类筛选">
+    <option value="">全部分类</option>
+    {% for category in site.data.categories %}
+      <option value="{{ category.id | escape }}">{{ category.name | escape }}</option>
+    {% endfor %}
+    {% assign existing_categories = site.posts | map: 'category' | uniq %}
+    {% for id in existing_categories %}
+      {% assign listed_category = site.data.categories | where: 'id', id | first %}
+      {% if id and id != '' and listed_category == nil %}<option value="{{ id | escape }}">{{ id | escape }}</option>{% endif %}
+    {% endfor %}
+    {% assign has_uncategorized = false %}
+    {% for entry in site.posts %}
+      {% unless entry.category and entry.category != '' %}{% assign has_uncategorized = true %}{% endunless %}
+    {% endfor %}
+    {% if has_uncategorized %}<option value="__uncategorized__">未分类</option>{% endif %}
+  </select>
+</div>
 <p id="empty" hidden>没有找到匹配的文章，换个关键词试试。</p>
 {% assign years = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
 {% for year in years %}
 <section class="year">
   <h2>{{ year.name }}</h2>
   {% for post in year.items %}
-  <a class="row" data-summary="{{ post.description | escape }}" href="{{ post.url | relative_url }}"><time>{{ post.date | date: '%m.%d' }}</time><strong>{{ post.title | escape }}</strong><span>{{ post.category | escape }}</span></a>
+  <a class="row" data-summary="{{ post.description | escape }}" data-category="{{ post.category | default: '__uncategorized__' | escape }}" href="{{ post.url | relative_url }}"><time>{{ post.date | date: '%m.%d' }}</time><strong>{{ post.title | escape }}</strong><span>{% include category-label.html id=post.category %}</span></a>
   {% endfor %}
 </section>
 {% endfor %}
 </section>
 <script>
-document.getElementById('search').oninput=function(){
-  const q=this.value.toLowerCase().trim();
-  document.querySelectorAll('.row').forEach(a=>a.hidden=!(a.textContent+a.dataset.summary).toLowerCase().includes(q));
+const search = document.getElementById('search');
+const categoryFilter = document.getElementById('category-filter');
+const requestedCategory = new URLSearchParams(location.search).get('category') || '';
+if (Array.from(categoryFilter.options).some(option => option.value === requestedCategory)) categoryFilter.value = requestedCategory;
+function filterPosts(){
+  const q = search.value.toLowerCase().trim();
+  const selected = categoryFilter.value;
+  document.querySelectorAll('.row').forEach(a => {
+    a.hidden = (selected !== '' && a.dataset.category !== selected) ||
+      !(a.textContent + ' ' + (a.dataset.summary || '')).toLowerCase().includes(q);
+  });
   document.querySelectorAll('.year').forEach(s=>s.hidden=!s.querySelector('.row:not([hidden])'));
   document.getElementById('empty').hidden=!!document.querySelector('.row:not([hidden])');
 }
+search.addEventListener('input', filterPosts);
+categoryFilter.addEventListener('change', () => {
+  const url = new URL(location.href);
+  if (categoryFilter.value) url.searchParams.set('category',categoryFilter.value);
+  else url.searchParams.delete('category');
+  history.replaceState(null,'',url);
+  filterPosts();
+});
+filterPosts();
 </script>

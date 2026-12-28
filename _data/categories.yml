@@ -1,0 +1,12 @@
+- id: 建站笔记
+  name: 建站笔记
+  description: 博客与网站建设实践
+- id: 编程实践
+  name: 编程实践
+  description: 编程、Linux 与工程项目
+- id: 论文阅读
+  name: 论文阅读
+  description: 论文阅读与科研心得
+- id: 生活随笔
+  name: 生活随笔
+  description: 日常记录

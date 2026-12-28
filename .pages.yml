@@ -6,6 +6,79 @@ media:
   rename: true
 
 content:
+  - name: site_settings
+    label: 网站设置
+    type: file
+    path: _config.yml
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: 网站名称
+        type: string
+        required: true
+      - name: description
+        label: 网站副标题与简介
+        type: text
+      - name: author
+        label: 作者名称
+        type: string
+      - name: brand
+        label: 导航栏名称
+        type: string
+      - name: hero_label
+        label: 首页顶部小标题
+        type: string
+      - name: logo_image
+        label: 网站标志（留空使用原标志）
+        type: image
+      - name: hero_image
+        label: 首页横幅背景（留空恢复默认山景）
+        type: image
+      - name: page_background_image
+        label: 全站淡化背景图片（可选）
+        type: image
+      - name: light_background
+        label: 浅色模式背景色
+        type: color
+      - name: light_accent
+        label: 浅色模式强调色
+        type: color
+      - name: dark_background
+        label: 深色模式背景色
+        type: color
+      - name: dark_accent
+        label: 深色模式强调色
+        type: color
+      - name: default_theme
+        label: 新访客默认主题
+        type: select
+        options:
+          values:
+            - { value: light, label: 浅色 }
+            - { value: dark, label: 深色 }
+  - name: categories
+    label: 文章分类管理
+    type: file
+    path: _data/categories.yml
+    list: true
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: id
+        label: 分类标识（唯一，创建后不要修改）
+        type: string
+        required: true
+        description: 可以用中文或英文，例如 ai；已有文章使用此标识关联分类。
+      - name: name
+        label: 分类显示名称
+        type: string
+        required: true
+      - name: description
+        label: 分类简介（可选）
+        type: text
   - name: posts
     label: 博客文章
     type: collection
@@ -19,7 +92,12 @@ content:
         required: true
       - name: category
         label: 分类
-        type: string
+        type: reference
+        options:
+          collection: categories
+          value: '{id}'
+          label: '{fields.name}'
+          search: name,id
       - name: description
         label: 文章摘要
         type: text

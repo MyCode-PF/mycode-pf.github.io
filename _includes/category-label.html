@@ -1,0 +1,2 @@
+{%- assign entry_category = site.data.categories | where: "id", include.id | first -%}
+{{- entry_category.name | default: include.id | default: '未分类' | escape -}}
