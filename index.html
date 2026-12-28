@@ -33,3 +33,17 @@ section: home
   </a>
   {% endfor %}
 </section>
+
+<section class="column public-stats" id="site-statistics" aria-labelledby="stats-heading">
+  <div class="sectionhead stats-heading"><h2 id="stats-heading">网站访问统计</h2><label class="stats-period"><span class="sr-only">统计时间段</span><select id="stats-period"><option value="1">今天</option><option value="7">近 7 天</option><option value="30" selected>近 30 天</option></select></label></div>
+  <p class="stats-note" id="stats-status" role="status">正在读取访问统计…</p>
+  <div class="stats-totals"><div><small>访问次数</small><strong id="stats-visits">—</strong></div><div><small>页面浏览量</small><strong id="stats-views">—</strong></div></div>
+  <div class="stats-grid">
+    <div class="stats-card stats-wide"><h3>每日访问趋势</h3><div class="stats-legend"><span>● 访问次数</span><span>● 浏览量</span></div><div id="stats-daily" class="stats-daily" aria-label="每日访问趋势"></div></div>
+    <div class="stats-card stats-wide"><h3>热门页面 · 浏览量</h3><div id="stats-pages"></div></div>
+    <div class="stats-card"><h3>访问来源 · 访问次数</h3><div id="stats-sources"></div></div>
+    <div class="stats-card"><h3>设备类型 · 浏览量</h3><div id="stats-devices"></div></div>
+  </div>
+  <p class="stats-note">数据来源：Cloudflare Web Analytics（排除已识别的机器人）；访问次数不等于独立访客人数。每小时更新一次，可能有短暂统计延迟。</p>
+</section>
+<script defer src="{{ '/assets/public-stats.js' | relative_url }}"></script>
