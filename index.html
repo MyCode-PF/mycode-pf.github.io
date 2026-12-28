@@ -46,4 +46,4 @@ section: home
   </div>
   <p class="stats-note">数据来源：Cloudflare Web Analytics（排除已识别的机器人）；访问次数不等于独立访客人数。每小时更新一次，可能有短暂统计延迟。</p>
 </section>
-<script defer src="{{ '/assets/public-stats.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/public-stats.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>
