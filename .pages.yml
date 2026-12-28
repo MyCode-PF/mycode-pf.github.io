@@ -18,7 +18,7 @@ content:
     fields:
       - name: title
         label: 网站名称
-        description: '[访问博客首页](https://mycode-pf.github.io/) · [访问统计（登录 Cloudflare）](https://dash.cloudflare.com/?to=/:account/web-analytics)'
+        description: '[访问博客首页](https://mycode-pf.github.io/) · [中文数据看板](https://blog-stats.mycode-pf.workers.dev/) · [Cloudflare 原始统计](https://dash.cloudflare.com/?to=/:account/web-analytics)'
         type: string
         required: true
       - name: description
