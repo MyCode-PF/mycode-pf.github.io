@@ -10,12 +10,15 @@ content:
     label: 网站设置
     type: file
     path: _config.yml
+    site:
+      path: /
     operations:
       create: false
       delete: false
     fields:
       - name: title
         label: 网站名称
+        description: '[访问博客首页](https://mycode-pf.github.io/)'
         type: string
         required: true
       - name: description
@@ -62,6 +65,8 @@ content:
     label: 文章分类管理
     type: file
     path: _data/categories.yml
+    site:
+      path: /archive/
     list: true
     operations:
       create: false
@@ -119,6 +124,8 @@ content:
     label: 关于页面
     type: file
     path: about.md
+    site:
+      path: /about/
     operations:
       create: false
       delete: false
@@ -135,5 +142,7 @@ content:
 
 # Keep Jekyll's layout, section, permalink and other non-editable keys on save.
 settings:
+  site:
+    url: https://mycode-pf.github.io
   content:
     merge: true
