@@ -31,5 +31,5 @@
   }
   el('stats-period').addEventListener('change',render);
   async function read(url){const r=await fetch(url,{credentials:'omit',cache:'no-cache'});if(!r.ok)throw Error('Unavailable');const data=await r.json();if(!data.periods?.['30']||!data.updated_at)throw Error('Invalid data');return data;}
-  (async()=>{try{snapshot=await read('https://raw.githubusercontent.com/MyCode-PF/mycode-pf.github.io/analytics-data/analytics.json');}catch{try{snapshot=await read('/assets/blog-stats.json');}catch{el('stats-status').textContent='暂时无法读取统计，稍后刷新试试。';return;}}render();})();
+  (async()=>{try{snapshot=await read('https://raw.githubusercontent.com/MyCode-PF/mycode-pf.github.io/refs/heads/analytics-data/analytics.json');}catch{try{snapshot=await read('/assets/blog-stats.json');}catch{el('stats-status').textContent='暂时无法读取统计，稍后刷新试试。';return;}}render();})();
 })();
